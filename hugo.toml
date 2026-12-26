@@ -1,0 +1,25 @@
+# Module config for sites that import this theme. Hugo merges a theme's
+# params, menus and output formats into the site's; a site's own settings
+# win.
+
+[module]
+  [module.hugoVersion]
+    extended = true
+    min = "0.158.0"
+  [[module.imports]]
+    path = "github.com/alex-shpak/hugo-book"
+
+# A raw-Markdown copy of every page next to its HTML (layouts/home.md,
+# _default/single.md, list.md), linked by "View as Markdown" and llms.txt.
+[outputFormats.MARKDOWN]
+  mediaType = "text/markdown"
+  isPlainText = true
+  isHTML = false
+
+# llms.txt (https://llmstxt.org): an index of the site for AI assistants,
+# built from the page tree (layouts/home.llms.txt).
+[outputFormats.LLMS]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true

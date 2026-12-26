@@ -1,0 +1,58 @@
+{{/*
+  Top tab bar, rendered above the theme's sidebar+content+ToC layout (see
+  layouts/baseof.html). Entries come from [[menu.main]] in the site's
+  hugo.toml. The tab whose url is "/" is active only on the home page
+  itself; every other tab is active for its own page and any page nested
+  under it.
+
+  Brand: with params.DocsTheme.logo (an SVG under the site's assets/), the
+  logo is inlined, not an <img>, so the color named in logoThemeColor can
+  follow the doc theme via currentColor. Only the root <svg>'s width/height
+  are stripped (CSS sizes it): masks and their <rect>s need theirs. Without
+  a logo, the site title is shown as a text wordmark.
+*/}}
+{{ $cfg := .Site.Params.DocsTheme | default dict }}
+<nav class="top-nav">
+  {{ with $cfg.logo }}
+    {{ $logo := resources.Get . }}
+    {{ $svg := $logo.Content }}
+    {{ with $cfg.logoThemeColor }}{{ $svg = $svg | replaceRE . "currentColor" }}{{ end }}
+    <a class="top-nav-brand" href="{{ "/" | relURL }}" aria-label="{{ $.Site.Title }}">
+      {{ $svg | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML }}
+    </a>
+  {{ else }}
+    <a class="top-nav-brand top-nav-wordmark" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+  {{ end }}
+  <ul class="top-nav-tabs">
+    {{ range .Site.Menus.main }}
+      {{ $active := false }}
+      {{ if eq .URL "/" }}
+        {{ if eq $.RelPermalink "/" }}{{ $active = true }}{{ end }}
+      {{ else if strings.HasPrefix $.RelPermalink .URL }}
+        {{ $active = true }}
+      {{ end }}
+      <li><a href="{{ .URL | relLangURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{ end }}
+  </ul>
+
+  {{/*
+    Doc theme toggle: sun = "light" (the site's BookTheme default) vs.
+    moon = "dark" (assets/_custom.scss). Icon-only, so each button carries
+    an aria-label/title. Buttons call window.docsSetTheme, defined in
+    docs/inject/head.html, which also restores the saved choice before
+    first paint; type="button" so this never behaves like a submit.
+  */}}
+  <div class="top-nav-theme" role="group" aria-label="{{ partial "docs/text/i18n" "Doc theme" }}">
+    <button type="button" class="theme-light" onclick="docsSetTheme('light')" aria-label="Light theme" title="Light theme">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+      </svg>
+    </button>
+    <button type="button" class="theme-dark" onclick="docsSetTheme('dark')" aria-label="Dark theme" title="Dark theme">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+    </button>
+  </div>
+</nav>

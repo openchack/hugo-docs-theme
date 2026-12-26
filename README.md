@@ -1,0 +1,85 @@
+# hugo-docs-theme
+
+The shared Hugo theme behind the openchack docs sites
+([xscan.openchack.com](https://xscan.openchack.com),
+[openchack.com](https://openchack.com)). It is a thin layer over
+[hugo-book](https://github.com/alex-shpak/hugo-book) that adds:
+
+- a top bar with the site logo (or a text wordmark), the main menu, and a
+  light/dark toggle that remembers the choice;
+- a dark palette (`theme-docs-dark`) applied when the toggle or the OS asks
+  for it;
+- a raw-Markdown copy of every page (`index.md`, linked as "View as
+  Markdown") and an [llms.txt](https://llmstxt.org) index for AI assistants;
+- schema.org JSON-LD (WebSite, SoftwareApplication or Organization,
+  breadcrumbs), Twitter cards, a web manifest and a robots.txt that points at
+  the sitemap;
+- "Report an issue" and "View page source" links under the table of contents.
+
+## Use it
+
+Requires Hugo extended 0.158.0 or newer and Go (for Hugo modules).
+
+```sh
+cd site
+hugo mod init github.com/you/your-site
+```
+
+`hugo.toml`:
+
+```toml
+theme = "github.com/openchack/hugo-docs-theme"
+
+[module]
+  [[module.imports]]
+    path = "github.com/openchack/hugo-docs-theme"
+
+[outputs]
+  home    = ["HTML", "RSS", "MARKDOWN", "LLMS"]
+  page    = ["HTML", "MARKDOWN"]
+  section = ["HTML", "RSS", "MARKDOWN"]
+
+[params]
+  BookRepo = "https://github.com/you/your-repo"
+  BookTheme = "light"
+
+[params.DocsTheme]
+  logo = "images/logo.svg"
+```
+
+Hugo does not merge `outputs` from a theme, so the site has to list the
+`MARKDOWN` and `LLMS` formats itself, as above.
+
+## Parameters
+
+All under `[params.DocsTheme]`; every one is optional.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `logo` | none (a text wordmark of the site title) | SVG under `assets/`, inlined into the top bar. |
+| `logoThemeColor` | none | A colour in the SVG to replace with `currentColor`, so the logo follows the light/dark text colour. |
+| `storageKey` | `<site title>-doc-theme` | `localStorage` key for the light/dark choice. |
+| `themeColor` | `#183D54` | `theme_color` in `manifest.json`. |
+| `issueLabels` | none | Comma-separated labels for the "Report an issue" link. |
+| `sourceDir` | none | Repo folder the content comes from, for "View page source" links (`<BookRepo>/blob/main/<sourceDir>/<file>`). Without it, only pages with a `sourcePath` front-matter value get the link. |
+| `articleType` | `WebPage` | schema.org type of non-home pages, for example `TechArticle`. |
+| `sameAs` | none | Extra profile URLs for the Organization in JSON-LD. |
+| `software` | none | A table (`name`, `applicationCategory`, `operatingSystem`, `license`) that makes the site describe a SoftwareApplication instead of an Organization. |
+
+Page front matter can set `sourcePath` (repo path of the file that produced a
+generated page) to point "View page source" somewhere other than the content
+file.
+
+## Develop against a local copy
+
+In the site's `go.mod`:
+
+```
+replace github.com/openchack/hugo-docs-theme => ../../hugo-docs-theme
+```
+
+Remove it before committing.
+
+## Licence
+
+Apache 2.0.

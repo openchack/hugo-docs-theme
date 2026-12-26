@@ -1,0 +1,38 @@
+{{/*
+  Site-level override of the hugo-book theme's (empty) toc-after injection
+  point. Adds "Report a problem" (a prefilled GitHub issue on
+  params.BookRepo) and "View page source" below the right-hand ToC.
+
+  The source link uses the page's sourcePath front matter if set (for
+  sites that generate content/ from elsewhere). Otherwise, if
+  params.DocsTheme.sourceDir is set (for sites that mount a folder such as
+  docs/ as content), it's the page's path under that folder. Pages with
+  neither, such as generated ones, get no source link.
+*/}}
+{{ $cfg := .Site.Params.DocsTheme | default dict }}
+{{ $repo := .Site.Params.BookRepo }}
+{{ with $repo }}
+<div class="toc-links">
+  {{ $title := printf "Docs problem: %s" (partial "docs/title" $) }}
+  {{ $body := printf "Page: %s\n\n<!-- What's wrong, and what did you expect instead? -->" $.Permalink }}
+  {{ $issueURL := printf "%s/issues/new?title=%s&body=%s" $repo (urlquery $title) (urlquery $body) }}
+  {{ with $cfg.issueLabels }}{{ $issueURL = printf "%s&labels=%s" $issueURL (urlquery .) }}{{ end }}
+  <a href="{{ $issueURL }}" target="_blank" rel="noopener">
+    <img src="{{ partial "docs/icon" "edit" }}" class="book-icon" alt="" />
+    Report a problem
+  </a>
+
+  {{ $source := "" }}
+  {{ with $.Params.sourcePath }}
+    {{ $source = . }}
+  {{ else }}
+    {{ with $cfg.sourceDir }}{{ with $.File }}{{ $source = path.Join $cfg.sourceDir .Path }}{{ end }}{{ end }}
+  {{ end }}
+  {{ with $source }}
+    <a href="{{ printf "%s/blob/main/%s" $repo . }}" target="_blank" rel="noopener">
+      <img src="{{ partial "docs/icon" "markdown" }}" class="book-icon" alt="" />
+      View page source
+    </a>
+  {{ end }}
+</div>
+{{ end }}
