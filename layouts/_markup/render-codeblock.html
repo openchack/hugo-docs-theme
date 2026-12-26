@@ -1,0 +1,7 @@
+{{- /* Highlights fenced code by CSS class instead of Chroma's inline
+       Monokai colours, so code blocks use the palette
+       (assets/_custom.scss, "Code"). A hook, not [markup.highlight] in the
+       theme's hugo.toml, because Hugo doesn't merge a theme's markup
+       settings into the site's. Mermaid blocks keep hugo-book's own hook. */ -}}
+{{- $result := transform.HighlightCodeBlock . (dict "noClasses" false) -}}
+{{- $result.Wrapped -}}

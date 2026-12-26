@@ -11,12 +11,30 @@
 {{ $cfg := .Site.Params.DocsTheme | default dict }}
 {{ $key := $cfg.storageKey | default (printf "%s-doc-theme" (.Site.Title | lower)) }}
 {{ $mode := $cfg.defaultTheme | default "dark" }}
+{{- /* A site's own palette: params.DocsTheme.colors.light / .dark map
+       hugo-book's CSS variables (without the leading --) to values, and
+       override the theme's for that mode. Placed after book.css, with the
+       same selectors as assets/_custom.scss, so they win. */}}
+{{ $colors := $cfg.colors | default dict }}
+{{ with $colors }}
+  {{ $css := "" }}
+  {{ range $m, $vars := . }}
+    {{ if not (in (slice "light" "dark") $m) }}
+      {{ errorf "params.DocsTheme.colors.%s: use light or dark" $m }}
+    {{ end }}
+    {{ $decls := "" }}
+    {{ range $k, $v := $vars }}{{ $decls = printf "%s--%s: %s; " $decls $k $v }}{{ end }}
+    {{ $css = printf "%shtml[data-theme=\"%s\"] { %s}\n" $css $m $decls }}
+  {{ end }}
+  <style>{{ $css | safeCSS }}</style>
+{{ end }}
+{{ $chromeLight := (index ($colors.light | default dict) "body-background") | default "#ffffff" }}
+{{ $chromeDark := (index ($colors.dark | default dict) "body-background") | default "#0b1a2e" }}
 <script>
 (function () {
   var KEY = {{ $key }};
-  // Browser chrome colours: the dark theme's background (assets/_custom.scss)
-  // and hugo-book's light one.
-  var CHROME = { light: "#ffffff", dark: "#0b1a2e" };
+  // Browser chrome colours: each theme's page background.
+  var CHROME = { light: {{ $chromeLight }}, dark: {{ $chromeDark }} };
   var root = document.documentElement;
 
   function apply(theme) {

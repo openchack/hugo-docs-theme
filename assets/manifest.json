@@ -5,7 +5,7 @@
   "scope": "{{ "./" | relURL }}",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "{{ with .Site.Params.DocsTheme }}{{ .themeColor | default "#183D54" }}{{ else }}#183D54{{ end }}",
+  "theme_color": "{{ with .Site.Params.DocsTheme }}{{ .themeColor | default "#13263F" }}{{ else }}#13263F{{ end }}",
   "icons": [
     {
       "src": "{{ .Site.Params.BookFavicon | default "favicon.svg" | relURL }}",

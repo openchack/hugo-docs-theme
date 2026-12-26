@@ -50,6 +50,10 @@ theme = "github.com/openchack/hugo-docs-theme"
 Hugo does not merge `outputs` from a theme, so the site has to list the
 `MARKDOWN` and `LLMS` formats itself, as above.
 
+Colours follow the [openchack brand](https://openchack.com/brand/): the
+theme sets the shared neutrals, and each site sets its one accent as
+`color-link` (see `colors` below).
+
 ## Parameters
 
 All under `[params.DocsTheme]`; every one is optional.
@@ -58,6 +62,10 @@ All under `[params.DocsTheme]`; every one is optional.
 |---|---|---|
 | `defaultTheme` | `dark` | Theme a first-time visitor sees: `dark`, `light`, or `auto` (follow the OS setting). The toggle's saved choice wins after that. |
 | `logo` | none (a text wordmark of the site title) | SVG under `assets/`, inlined into the top bar. |
+| `wordmark` | none | The name as text, after the logo or on its own, as a list of parts: `["open", "chack"]`. The first part is in the text colour, the rest in `wordmarkAccent`. |
+| `wordmarkAccent` | the link colour | Colour of the name's later parts on the light theme. |
+| `wordmarkAccentDark` | `wordmarkAccent` | The same on the dark theme. |
+| `colors` | the shared openchack neutrals ([brand](https://openchack.com/brand/)) | The site's own palette: tables `colors.light` and `colors.dark` mapping hugo-book's CSS variables (without `--`, such as `body-background`, `body-font-color`, `color-link`, `gray-100`) to values. The browser's theme colour follows `body-background`. |
 | `logoThemeColor` | none | A colour in the SVG to replace with `currentColor`, so the logo follows the light/dark text colour. |
 | `storageKey` | `<site title>-doc-theme` | `localStorage` key for the light/dark choice. |
 | `themeColor` | `#183D54` | `theme_color` in `manifest.json`. |

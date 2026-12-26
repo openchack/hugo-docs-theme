@@ -1,0 +1,7 @@
+# Layered on hugo.toml by check.sh: a site's own palette.
+[params.DocsTheme.colors.light]
+  body-background = "#fbf7f1"
+  color-link = "#8a5420"
+[params.DocsTheme.colors.dark]
+  body-background = "#1b140e"
+  color-link = "#e3a95c"

@@ -8,20 +8,32 @@
   Brand: with params.DocsTheme.logo (an SVG under the site's assets/), the
   logo is inlined, not an <img>, so the color named in logoThemeColor can
   follow the doc theme via currentColor. Only the root <svg>'s width/height
-  are stripped (CSS sizes it): masks and their <rect>s need theirs. Without
-  a logo, the site title is shown as a text wordmark.
+  are stripped (CSS sizes it): masks and their <rect>s need theirs.
+  params.DocsTheme.wordmark (a list such as ["open", "chack"]) adds the name
+  as text after the logo: the first part in the text colour, the rest in
+  wordmarkAccent (wordmarkAccentDark on the dark theme). With neither, the
+  site title is shown as a text wordmark.
 */}}
 {{ $cfg := .Site.Params.DocsTheme | default dict }}
-<nav class="top-nav">
+{{ $style := "" }}
+{{ with $cfg.wordmarkAccent }}{{ $style = printf "--wordmark-accent:%s;" . }}{{ end }}
+{{ with $cfg.wordmarkAccentDark }}{{ $style = printf "%s--wordmark-accent-dark:%s;" $style . }}{{ end }}
+<nav class="top-nav"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  {{ $name := "" }}
+  {{ with $cfg.wordmark }}
+    {{ $parts := . }}
+    {{ $name = printf `<span class="top-nav-name">%s<span class="top-nav-name-accent">%s</span></span>` (index $parts 0 | htmlEscape) (delimit (after 1 $parts) "" | htmlEscape) }}
+  {{ end }}
   {{ with $cfg.logo }}
     {{ $logo := resources.Get . }}
     {{ $svg := $logo.Content }}
     {{ with $cfg.logoThemeColor }}{{ $svg = $svg | replaceRE . "currentColor" }}{{ end }}
-    <a class="top-nav-brand" href="{{ "/" | relURL }}" aria-label="{{ $.Site.Title }}">
-      {{ $svg | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML }}
+    <a class="top-nav-brand" href="{{ "/" | relURL }}"{{ if not $name }} aria-label="{{ $.Site.Title }}"{{ end }}>
+      {{- $svg | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML -}}
+      {{- $name | safeHTML -}}
     </a>
   {{ else }}
-    <a class="top-nav-brand top-nav-wordmark" href="{{ "/" | relURL }}">{{ .Site.Title }}</a>
+    <a class="top-nav-brand top-nav-wordmark" href="{{ "/" | relURL }}">{{ with $name }}{{ . | safeHTML }}{{ else }}{{ $.Site.Title }}{{ end }}</a>
   {{ end }}
   <ul class="top-nav-tabs">
     {{ range .Site.Menus.main }}

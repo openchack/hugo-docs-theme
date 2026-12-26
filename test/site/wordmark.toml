@@ -1,0 +1,6 @@
+# Layered on hugo.toml by check.sh: a logo plus a two-colour name.
+[params.DocsTheme]
+  logo = "images/logo.svg"
+  wordmark = ["open", "chack"]
+  wordmarkAccent = "#8A5C2E"
+  wordmarkAccentDark = "#D8A866"
