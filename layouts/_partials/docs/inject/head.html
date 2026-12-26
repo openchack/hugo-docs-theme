@@ -1,22 +1,41 @@
 {{/*
   Site-level override of the hugo-book theme's (empty) head injection
-  point. Applies a saved doc-theme choice (see top-nav.html's toggle)
-  before first paint, so switching between "light" and "dark" (styled in
-  assets/_custom.scss) doesn't flash the default on reload. The choice is
-  saved per site under params.DocsTheme.storageKey (default:
-  "<site title>-doc-theme").
+  point. baseof.html renders the starting theme (params.DocsTheme.
+  defaultTheme, "dark" unless set) on <html>. This script, run before first
+  paint, replaces it with a choice saved by the toggle (top-nav.html), or
+  with the OS setting when defaultTheme is "auto", so reloading never
+  flashes the wrong theme. It also points the browser's theme-color at the
+  active theme. The choice is saved per site under params.DocsTheme.
+  storageKey (default: "<site title>-doc-theme").
 */}}
 {{ $cfg := .Site.Params.DocsTheme | default dict }}
 {{ $key := $cfg.storageKey | default (printf "%s-doc-theme" (.Site.Title | lower)) }}
+{{ $mode := $cfg.defaultTheme | default "dark" }}
 <script>
 (function () {
   var KEY = {{ $key }};
+  // Browser chrome colours: the dark theme's background (assets/_custom.scss)
+  // and hugo-book's light one.
+  var CHROME = { light: "#ffffff", dark: "#0b1a2e" };
+  var root = document.documentElement;
+
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].content = CHROME[theme];
+  }
+
   var saved = localStorage.getItem(KEY);
   if (saved === "light" || saved === "dark") {
-    document.documentElement.setAttribute("data-theme", saved);
+    apply(saved);
+  } else if ({{ $mode }} === "auto") {
+    apply(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } else {
+    apply(root.getAttribute("data-theme") || "light");
   }
+
   window.docsSetTheme = function (theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+    apply(theme);
     localStorage.setItem(KEY, theme);
   };
 })();

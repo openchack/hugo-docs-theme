@@ -1,0 +1,30 @@
+name: Test
+
+# Builds test/site against this checkout of the theme and checks the output
+# (test/check.sh), on every push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: build and check test site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Hugo Modules (hugo-book, via go.mod) resolve through the Go toolchain.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: test/site/go.mod
+
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: "0.164.0"
+          extended: true
+
+      - run: make test

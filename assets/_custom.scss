@@ -5,10 +5,11 @@ $top-nav-height: 3rem;
 
 @import "plugins/themes";
 
-// Two selectable doc themes (toggle in top-nav.html, applied by
-// docs/inject/head.html before first paint). "light" matches hugo.toml's
-// BookTheme ("light") exactly, so the toggle is a no-op until JS picks a
-// saved choice. Both use "html[data-theme=...]" (specificity 0,1,1) so
+// Two selectable doc themes: baseof.html renders the starting one
+// (params.DocsTheme.defaultTheme) as <html data-theme=...>, and the toggle
+// in top-nav.html switches it (docs/inject/head.html). With
+// defaultTheme = "auto" and no JS, neither applies and the site's
+// BookTheme shows. Both use "html[data-theme=...]" (specificity 0,1,1) so
 // they always beat book.scss's own unconditional ":root { @include
 // theme-{{ BookTheme }} }" (specificity 0,1,0), regardless of source order.
 html[data-theme="light"] {
@@ -117,13 +118,24 @@ main.container {
     letter-spacing: -0.01em;
   }
 
+  // On narrow screens the tabs scroll sideways instead of pushing the
+  // light/dark buttons off the right edge.
+  .top-nav-brand,
+  .top-nav-theme {
+    flex-shrink: 0;
+  }
+
   .top-nav-tabs {
     display: flex;
     align-items: center;
     gap: 0.25rem;
+    min-width: 0;
     margin: 0;
     padding: 0;
     list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
 
     li a {
       display: inline-block;

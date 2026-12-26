@@ -1,0 +1,20 @@
+# Minimal site for test/check.sh: builds against the theme in this repo
+# (see the replace directive in go.mod).
+baseURL = "https://example.org/"
+title = "Example"
+theme = "github.com/openchack/hugo-docs-theme"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[module]
+  [[module.imports]]
+    path = "github.com/openchack/hugo-docs-theme"
+
+[outputs]
+  home = ["HTML", "MARKDOWN", "LLMS"]
+  page = ["HTML", "MARKDOWN"]
+  section = ["HTML", "MARKDOWN"]
+
+[params]
+  BookRepo = "https://github.com/openchack/hugo-docs-theme"
+  BookSection = "*"

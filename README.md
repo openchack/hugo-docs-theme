@@ -7,8 +7,8 @@ The shared Hugo theme behind the openchack docs sites
 
 - a top bar with the site logo (or a text wordmark), the main menu, and a
   light/dark toggle that remembers the choice;
-- a dark palette (`theme-docs-dark`) applied when the toggle or the OS asks
-  for it;
+- a dark palette (`theme-docs-dark`), the default unless the site picks
+  `light` or `auto`;
 - a raw-Markdown copy of every page (`index.md`, linked as "View as
   Markdown") and an [llms.txt](https://llmstxt.org) index for AI assistants;
 - schema.org JSON-LD (WebSite, SoftwareApplication or Organization,
@@ -56,6 +56,7 @@ All under `[params.DocsTheme]`; every one is optional.
 
 | Parameter | Default | What it does |
 |---|---|---|
+| `defaultTheme` | `dark` | Theme a first-time visitor sees: `dark`, `light`, or `auto` (follow the OS setting). The toggle's saved choice wins after that. |
 | `logo` | none (a text wordmark of the site title) | SVG under `assets/`, inlined into the top bar. |
 | `logoThemeColor` | none | A colour in the SVG to replace with `currentColor`, so the logo follows the light/dark text colour. |
 | `storageKey` | `<site title>-doc-theme` | `localStorage` key for the light/dark choice. |
@@ -69,6 +70,15 @@ All under `[params.DocsTheme]`; every one is optional.
 Page front matter can set `sourcePath` (repo path of the file that produced a
 generated page) to point "View page source" somewhere other than the content
 file.
+
+## Test
+
+```sh
+make test
+```
+
+builds [`test/site`](test/site/) against this checkout and checks the output
+([`test/check.sh`](test/check.sh)). CI runs it on every push and pull request.
 
 ## Develop against a local copy
 

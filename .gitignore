@@ -2,3 +2,6 @@
 /exampleSite/resources/
 /exampleSite/.hugo_build.lock
 .DS_Store
+/test/site/public/
+/test/site/resources/
+/test/site/.hugo_build.lock
