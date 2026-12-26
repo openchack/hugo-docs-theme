@@ -42,6 +42,13 @@ expect "$out/wordmark/index.html" -- '--wordmark-accent:#8A5C2E;--wordmark-accen
 reject "$out/wordmark/index.html" '<a class="top-nav-brand"[^>]*aria-label=' "no aria-label when the name is visible text"
 reject "$out/default/index.html" 'top-nav-name' "no name span without params.DocsTheme.wordmark"
 
+expect "$out/default/index.html" '<a class="top-nav-github" href="https://github.com/openchack/hugo-docs-theme"[^>]*aria-label="GitHub"' "GitHub link in the top bar, from BookRepo"
+reject "$out/default/index.html" 'top-nav-org' "no part-of link without params.DocsTheme.partOf"
+
+build partof --config "$here/site/hugo.toml,$here/site/partof.toml"
+expect "$out/partof/index.html" '<a class="top-nav-github" href="https://github.com/openchack"' "githubURL overrides BookRepo for the GitHub link"
+expect "$out/partof/index.html" '<a class="top-nav-org" href="https://openchack.com/"[^>]*>[^<]*<span>openchack</span>' "part-of link names and links the wider project"
+
 build colors --config "$here/site/hugo.toml,$here/site/colors.toml"
 expect "$out/colors/index.html" 'html\[data-theme="?light"?\][[:space:]]*\{[^}]*--body-background:[[:space:]]*#fbf7f1' "light palette from params.DocsTheme.colors.light"
 expect "$out/colors/index.html" 'html\[data-theme="?dark"?\][[:space:]]*\{[^}]*--color-link:[[:space:]]*#e3a95c' "dark palette from params.DocsTheme.colors.dark"

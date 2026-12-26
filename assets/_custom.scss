@@ -153,8 +153,50 @@ main.container {
   // On narrow screens the tabs scroll sideways instead of pushing the
   // light/dark buttons off the right edge.
   .top-nav-brand,
+  .top-nav-links,
   .top-nav-theme {
     flex-shrink: 0;
+  }
+
+  // Part-of link and GitHub icon, pushed right with the theme buttons.
+  .top-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-inline-start: auto;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      color: var(--gray-500);
+      text-decoration: none;
+      font-size: var(--font-size-smaller);
+
+      &:hover {
+        color: var(--body-font-color);
+      }
+    }
+
+    svg {
+      display: block;
+    }
+  }
+
+  .top-nav-org span {
+    margin-inline-start: 0.25em;
+    color: var(--body-font-color);
+    font-weight: 600;
+  }
+
+  .top-nav-links + .top-nav-theme {
+    margin-inline-start: 0;
+  }
+
+  // Narrow screens keep the icon and drop the part-of link.
+  @media (max-width: 40rem) {
+    .top-nav-org {
+      display: none !important;
+    }
   }
 
   .top-nav-tabs {

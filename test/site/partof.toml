@@ -1,0 +1,6 @@
+# Layered on hugo.toml by check.sh: the site belongs to a wider project.
+[params.DocsTheme]
+  githubURL = "https://github.com/openchack"
+  [params.DocsTheme.partOf]
+    name = "openchack"
+    url = "https://openchack.com/"
