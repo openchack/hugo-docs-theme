@@ -1,1 +1,1 @@
-{{ .RawContent }}
+{{ partial "docs/markdown-copy.html" . }}

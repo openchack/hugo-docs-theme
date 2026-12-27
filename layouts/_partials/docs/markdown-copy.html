@@ -1,0 +1,7 @@
+{{- /*
+  The page's Markdown copy (the .md output): its source, less the attribute
+  blocks at the end of headings, such as `### xscan {brand="projects/xscan"}`,
+  which only the HTML page uses.
+*/ -}}
+{{- $attr := `(?:[.#][\w-]+|[\w-]+="[^"\n]*")` -}}
+{{- .RawContent | replaceRE (printf `(?m)^(#{1,6} .*?)[ \t]+\{[ \t]*%s(?:[ \t]+%s)*[ \t]*\}[ \t]*$` $attr $attr) "$1" | safeHTML -}}
