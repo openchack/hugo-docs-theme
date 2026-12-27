@@ -186,8 +186,13 @@ main.container {
     }
   }
 
+  // Spacing from margins alone, so the mark sits close to the name.
+  .top-nav-org {
+    gap: 0;
+  }
+
   .top-nav-org-mark {
-    margin-inline-start: 0.4em;
+    margin-inline-start: 0.45em;
 
     svg {
       height: 1.15rem;
@@ -196,7 +201,7 @@ main.container {
   }
 
   .top-nav-org-name {
-    margin-inline-start: 0.15em;
+    margin-inline-start: 0.2em;
     color: var(--body-font-color);
     font-weight: 700;
   }
