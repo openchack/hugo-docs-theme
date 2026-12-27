@@ -22,6 +22,10 @@ expect() { # expect <file> [--] <grep -E pattern> <what it means>
 reject() { # reject <file> <grep -E pattern> <what it means>
   if grep -Eq "$2" "$1"; then echo "FAIL $3"; fail=1; else echo "ok   $3"; fi
 }
+before() { # before <file> <fixed string a> <fixed string b> <what it means>: a appears, and before b
+  if awk -v a="$2" -v b="$3" 'index($0, b) && !seen { exit 1 } index($0, a) { seen = 1 } END { exit !seen }' "$1"; then
+    echo "ok   $4"; else echo "FAIL $4"; fail=1; fi
+}
 
 build default
 expect "$out/default/index.html" '<html[^>]* data-theme="?dark' "dark is the default theme"
@@ -47,7 +51,17 @@ reject "$out/default/index.html" 'top-nav-org' "no part-of link without params.D
 
 build partof --config "$here/site/hugo.toml,$here/site/partof.toml"
 expect "$out/partof/index.html" '<a class="top-nav-github" href="https://github.com/openchack"' "githubURL overrides BookRepo for the GitHub link"
-expect "$out/partof/index.html" '<a class="top-nav-org" href="https://openchack.com/"[^>]*>[^<]*<span>openchack</span>' "part-of link names and links the wider project"
+expect "$out/partof/index.html" '<a class="top-nav-org" href="https://openchack.com/"[^>]*><span class="top-nav-org-label">part of</span>' "part-of link links the wider project, labelled \"part of\" by default"
+expect "$out/partof/index.html" '<span class="top-nav-org-name">openchack</span>' "part-of link names the wider project"
+before "$out/partof/index.html" 'class="top-nav-org"' 'class="top-nav-links"' "part-of link sits beside the brand, not with the links on the right"
+reject "$out/partof/index.html" 'top-nav-org-mark' "no mark without partOf.logo"
+
+build partof-brand --config "$here/site/hugo.toml,$here/site/partof-brand.toml"
+expect "$out/partof-brand/index.html" '<span class="top-nav-org-label">by</span>' "partOf.label replaces \"part of\""
+expect "$out/partof-brand/index.html" '<span class="top-nav-org-mark" aria-hidden="true"><svg [^>]*viewBox' "partOf.logo inlined, using the mark the theme ships"
+reject "$out/partof-brand/index.html" '<span class="top-nav-org-mark"[^>]*><svg [^>]*width="288"' "mark's fixed size stripped, so CSS sizes it"
+expect "$out/partof-brand/index.html" '<span class="top-nav-org-name">open<span class="top-nav-org-accent">chack</span></span>' "partOf.wordmark: two-part name"
+expect "$out/partof-brand/index.html" -- 'style="--org-accent:#8A5C2E;--org-accent-dark:#D8A866;"' "partOf accent colours passed to the CSS"
 
 build colors --config "$here/site/hugo.toml,$here/site/colors.toml"
 expect "$out/colors/index.html" 'html\[data-theme="?light"?\][[:space:]]*\{[^}]*--body-background:[[:space:]]*#fbf7f1' "light palette from params.DocsTheme.colors.light"
@@ -64,6 +78,9 @@ reject "$css" '#4fc3ff|#a99bff|#d4e2f2' "no off-palette colours left in the them
 expect "$out/default/index.html" '<pre tabindex="0" class="chroma"' "code blocks use the palette's highlighting classes"
 reject "$out/default/index.html" '#272822' "no inline Monokai colours"
 expect "$css" '\.chroma \.c1? ?\{|\.chroma \.c,|\.chroma \.c1,' "highlighting colours ship in the theme's CSS"
+expect "$css" '@media ?\(max-width: ?40rem\) ?\{[^}]*\.top-nav-org-label[^{]*\{[^}]*clip-path' "narrow screens hide the part-of words visually, not from screen readers"
+reject "$css" '\.top-nav-org ?\{[^}]*display: ?none' "the part-of link itself stays on narrow screens"
+expect "$css" '\.top-nav-brand:has\(\+ ?\.top-nav-org\) ?\{[^}]*flex: ?none' "with a part-of link, the brand keeps its own size"
 
 if build bad HUGO_PARAMS_DOCSTHEME_DEFAULTTHEME=purple 2>/dev/null; then
   echo "FAIL an unknown defaultTheme fails the build"; fail=1

@@ -67,6 +67,10 @@ html[data-theme="dark"] {
   .top-nav-name-accent {
     color: var(--wordmark-accent-dark, var(--wordmark-accent, var(--color-link)));
   }
+
+  .top-nav-org-accent {
+    color: var(--org-accent-dark, var(--org-accent, inherit));
+  }
 }
 
 // The theme caps + centers the whole layout at _main.scss's
@@ -182,21 +186,79 @@ main.container {
     }
   }
 
-  .top-nav-org span {
-    margin-inline-start: 0.25em;
+  // Part-of link beside the brand, after a divider: the site's
+  // affiliation, kept apart from the tools on the right. The nav's own
+  // 1.5rem gap is pulled in so the pair reads as one block.
+  // hugo-book gives every <a> flex: auto and a gap. Without a part-of link
+  // the brand keeps that and takes the free space, pushing tabs and links
+  // right. With one, the brand stays its own size and the part-of link's
+  // auto end margin takes the space instead.
+  .top-nav-brand:has(+ .top-nav-org) {
+    flex: none;
+  }
+
+  .top-nav-org ~ .top-nav-links {
+    margin-inline-start: 0;
+  }
+
+  .top-nav-org {
+    display: inline-flex;
+    flex: none;
+    gap: 0;
+    margin-inline-end: auto;
+    align-items: center;
+    margin-inline-start: -0.5rem;
+    padding: 0.15rem 0 0.15rem 1rem;
+    border-inline-start: 1px solid var(--gray-200);
+    color: var(--gray-500);
+    font-size: var(--font-size-smaller);
+    text-decoration: none;
+
+    &:hover .top-nav-org-name {
+      text-decoration: underline;
+    }
+  }
+
+  .top-nav-org-mark {
+    margin-inline-start: 0.45em;
+
+    svg {
+      display: block;
+      height: 1.15rem;
+      width: auto;
+    }
+  }
+
+  .top-nav-org-name {
+    margin-inline-start: 0.2em;
     color: var(--body-font-color);
-    font-weight: 600;
+    font-weight: 700;
+  }
+
+  .top-nav-org-accent {
+    color: var(--org-accent, inherit);
+  }
+
+  // Narrow screens: just the mark. The words are hidden visually, not
+  // removed, so the link still has its name for screen readers.
+  @media (max-width: 40rem) {
+    .top-nav-org-label,
+    .top-nav-org-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .top-nav-org-mark {
+      margin-inline-start: 0;
+    }
   }
 
   .top-nav-links + .top-nav-theme {
     margin-inline-start: 0;
-  }
-
-  // Narrow screens keep the icon and drop the part-of link.
-  @media (max-width: 40rem) {
-    .top-nav-org {
-      display: none !important;
-    }
   }
 
   .top-nav-tabs {

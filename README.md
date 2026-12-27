@@ -68,7 +68,10 @@ All under `[params.DocsTheme]`; every one is optional.
 | `colors` | the shared openchack neutrals ([brand](https://openchack.com/brand/)) | The site's own palette: tables `colors.light` and `colors.dark` mapping hugo-book's CSS variables (without `--`, such as `body-background`, `body-font-color`, `color-link`, `gray-100`) to values. The browser's theme colour follows `body-background`. |
 | `logoThemeColor` | none | A colour in the SVG to replace with `currentColor`, so the logo follows the light/dark text colour. |
 | `githubURL` | `params.BookRepo` | Where the GitHub icon in the top bar links. With neither set, there's no icon. |
-| `partOf` | none | A wider project the site belongs to, as `{ name = "openchack", url = "https://openchack.com/" }`: shown as "part of openchack" in the top bar, hidden on narrow screens. |
+| `partOf` | none | A wider project the site belongs to, as `{ name = "openchack", url = "https://openchack.com/" }`: shown as "part of openchack" beside the logo, after a divider; on narrow screens only `partOf.logo` shows. |
+| `partOf.label` | `"part of"` | The words before the name, such as `"by"`. |
+| `partOf.logo` | none | An SVG asset inlined before the name. The theme ships openchack's mark as `openchack/mark.svg`. |
+| `partOf.wordmark` | none | The name in two colours, as `["open", "chack"]`: the first part in the text colour, the rest in `partOf.accent` (`partOf.accentDark` on the dark theme). |
 | `storageKey` | `<site title>-doc-theme` | `localStorage` key for the light/dark choice. |
 | `themeColor` | `#183D54` | `theme_color` in `manifest.json`. |
 | `issueLabels` | none | Comma-separated labels for the "Report an issue" link. |

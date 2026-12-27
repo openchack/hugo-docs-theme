@@ -1,0 +1,11 @@
+# Layered on hugo.toml by check.sh: the part-of link in the wider
+# project's own brand, with its own label.
+[params.DocsTheme]
+  [params.DocsTheme.partOf]
+    label = "by"
+    name = "openchack"
+    url = "https://openchack.com/"
+    logo = "openchack/mark.svg"
+    wordmark = ["open", "chack"]
+    accent = "#8A5C2E"
+    accentDark = "#D8A866"
