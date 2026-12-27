@@ -8,6 +8,7 @@
   active theme. The choice is saved per site under params.DocsTheme.
   storageKey (default: "<site title>-doc-theme").
 */}}
+{{ partial "docs/fonts.html" . }}
 {{ $cfg := .Site.Params.DocsTheme | default dict }}
 {{ $key := $cfg.storageKey | default (printf "%s-doc-theme" (.Site.Title | lower)) }}
 {{ $mode := $cfg.defaultTheme | default "dark" }}

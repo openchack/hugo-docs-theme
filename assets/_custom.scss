@@ -427,3 +427,17 @@ main.container {
   .gi { color: #5fd4a0; }
   .hl { background-color: #1e3a5c; }
 }
+
+// openchack's fonts (layouts/_partials/docs/fonts.html), in place of
+// hugo-book's system stacks. The rest of each stack only shows while a font
+// file is still loading, or if it fails to load.
+html {
+  font-family: "Inter", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+}

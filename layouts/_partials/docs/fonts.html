@@ -1,0 +1,28 @@
+{{- /*
+  openchack's fonts (https://openchack.com/brand/#fonts): Inter for text
+  and names, JetBrains Mono for code. Both are SIL Open Font License 1.1,
+  served from the site itself (fingerprinted, so they cache for good) with
+  their licences next to them at /fonts/. No font service is contacted.
+  The regular weights are preloaded, since nearly every page uses them;
+  font-display: swap shows text at once and swaps the font in when it
+  arrives. assets/_custom.scss puts them first in the font stacks.
+*/ -}}
+{{- $faces := slice
+  (dict "family" "Inter" "weight" 400 "file" "fonts/Inter-Regular.woff2" "preload" true)
+  (dict "family" "Inter" "weight" 700 "file" "fonts/Inter-Bold.woff2")
+  (dict "family" "JetBrains Mono" "weight" 400 "file" "fonts/JetBrainsMono-Regular.woff2" "preload" true)
+  (dict "family" "JetBrains Mono" "weight" 700 "file" "fonts/JetBrainsMono-Bold.woff2")
+-}}
+{{- $css := "" -}}
+{{- range $faces -}}
+  {{- $f := resources.Get .file | fingerprint -}}
+  {{- if .preload }}
+<link rel="preload" href="{{ $f.RelPermalink }}" as="font" type="font/woff2" crossorigin>
+  {{- end -}}
+  {{- $css = printf "%s@font-face{font-family:%q;font-style:normal;font-weight:%d;font-display:swap;src:url(%q) format(\"woff2\")}" $css .family .weight $f.RelPermalink -}}
+{{- end }}
+<style>{{ $css | safeCSS }}</style>
+{{- /* The licences travel with the fonts. */ -}}
+{{- range slice "fonts/Inter-LICENSE.txt" "fonts/JetBrainsMono-LICENSE.txt" -}}
+  {{- $_ := (resources.Get .).RelPermalink -}}
+{{- end -}}
