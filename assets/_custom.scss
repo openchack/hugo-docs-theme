@@ -120,8 +120,9 @@ main.container {
   border-bottom: 1px solid var(--gray-200);
   background: var(--body-background);
 
-  // Brand spacing: the space between a logo and the name after it is a
-  // quarter of the logo's height, so it scales with the logo. The same
+  // Brand spacing: the space between a logo and the name after it is
+  // 0.15 of the logo's height (as "by openchack" in xscan's header), so it
+  // scales with the logo. The same
   // rule spaces the part-of link's mark and name below.
   .top-nav-brand {
     --logo-height: 1.75rem;
@@ -149,7 +150,7 @@ main.container {
   }
 
   .top-nav-name {
-    margin-inline-start: calc(var(--logo-height) * 0.25);
+    margin-inline-start: calc(var(--logo-height) * 0.15);
   }
 
   .top-nav-wordmark .top-nav-name {
@@ -238,7 +239,7 @@ main.container {
   }
 
   .top-nav-org-name {
-    margin-inline-start: calc(var(--org-logo-height) * 0.25);
+    margin-inline-start: calc(var(--org-logo-height) * 0.15);
     color: var(--body-font-color);
     font-weight: 700;
   }
