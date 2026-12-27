@@ -35,6 +35,36 @@
   {{ else }}
     <a class="top-nav-brand top-nav-wordmark" href="{{ "/" | relURL }}">{{ with $name }}{{ . | safeHTML }}{{ else }}{{ $.Site.Title }}{{ end }}</a>
   {{ end }}
+  {{/*
+    partOf (params.DocsTheme.partOf: name and url) names a wider project
+    the site belongs to, such as an organisation. It sits beside the
+    brand, after a divider, so it reads as the site's affiliation rather
+    than one of the tools on the right. Optionally in that project's own
+    brand: logo (an SVG asset, inlined; the theme ships openchack's as
+    "openchack/mark.svg"), wordmark (a list such as ["open", "chack"]: the
+    first part in the text colour, the rest in accent, or accentDark on
+    the dark theme), label (the words before it; default "part of", or
+    e.g. "by"). On narrow screens only the logo shows; the words stay
+    for screen readers.
+  */}}
+  {{ with $cfg.partOf }}
+    {{ $org := . }}
+    {{ $ostyle := "" }}
+    {{ with $org.accent }}{{ $ostyle = printf "--org-accent:%s;" . }}{{ end }}
+    {{ with $org.accentDark }}{{ $ostyle = printf "%s--org-accent-dark:%s;" $ostyle . }}{{ end }}
+    <a class="top-nav-org" href="{{ $org.url }}"{{ with $ostyle }} style="{{ . | safeCSS }}"{{ end }}><span class="top-nav-org-label">{{ $org.label | default "part of" }}</span>
+      {{- with $org.logo }}
+        {{- $mark := resources.Get . }}
+        {{- if not $mark }}{{ errorf "params.DocsTheme.partOf.logo: no asset %q" . }}{{ end }}
+        <span class="top-nav-org-mark" aria-hidden="true">{{ $mark.Content | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML }}</span>
+      {{- end }}
+      {{- with $org.wordmark }}
+        <span class="top-nav-org-name">{{ index . 0 }}<span class="top-nav-org-accent">{{ delimit (after 1 .) "" }}</span></span>
+      {{- else }}
+        <span class="top-nav-org-name">{{ $org.name }}</span>
+      {{- end }}
+    </a>
+  {{ end }}
   <ul class="top-nav-tabs">
     {{ range .Site.Menus.main }}
       {{ $active := false }}
@@ -48,36 +78,12 @@
   </ul>
 
   {{/*
-    Links on the right. partOf (params.DocsTheme.partOf: name and url)
-    names a wider project the site belongs to, such as an organisation.
-    Optionally in that project's own brand: logo (an SVG asset, inlined;
-    the theme ships openchack's as "openchack/mark.svg"), wordmark (a list
-    such as ["open", "chack"]: the first part in the text colour, the rest
-    in accent, or accentDark on the dark theme).
-    The GitHub icon links to params.DocsTheme.githubURL, or else to
+    Links on the right. The GitHub icon links to params.DocsTheme.githubURL, or else to
     BookRepo; neither set, no icon. The mark is Octicons' mark-github.
   */}}
   {{ $github := $cfg.githubURL | default .Site.Params.BookRepo }}
-  {{ if or $cfg.partOf $github }}
+  {{ if $github }}
   <div class="top-nav-links">
-    {{ with $cfg.partOf }}
-      {{ $org := . }}
-      {{ $ostyle := "" }}
-      {{ with $org.accent }}{{ $ostyle = printf "--org-accent:%s;" . }}{{ end }}
-      {{ with $org.accentDark }}{{ $ostyle = printf "%s--org-accent-dark:%s;" $ostyle . }}{{ end }}
-      <a class="top-nav-org" href="{{ $org.url }}"{{ with $ostyle }} style="{{ . | safeCSS }}"{{ end }}>part of
-        {{- with $org.logo }}
-          {{- $mark := resources.Get . }}
-          {{- if not $mark }}{{ errorf "params.DocsTheme.partOf.logo: no asset %q" . }}{{ end }}
-          <span class="top-nav-org-mark" aria-hidden="true">{{ $mark.Content | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML }}</span>
-        {{- end }}
-        {{- with $org.wordmark }}
-          <span class="top-nav-org-name">{{ index . 0 }}<span class="top-nav-org-accent">{{ delimit (after 1 .) "" }}</span></span>
-        {{- else }}
-          <span class="top-nav-org-name">{{ $org.name }}</span>
-        {{- end }}
-      </a>
-    {{ end }}
     {{ with $github }}
       <a class="top-nav-github" href="{{ . }}" aria-label="GitHub" title="GitHub">
         <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
