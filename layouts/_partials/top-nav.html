@@ -50,6 +50,10 @@
   {{/*
     Links on the right. partOf (params.DocsTheme.partOf: name and url)
     names a wider project the site belongs to, such as an organisation.
+    Optionally in that project's own brand: logo (an SVG asset, inlined;
+    the theme ships openchack's as "openchack/mark.svg"), wordmark (a list
+    such as ["open", "chack"]: the first part in the text colour, the rest
+    in accent, or accentDark on the dark theme).
     The GitHub icon links to params.DocsTheme.githubURL, or else to
     BookRepo; neither set, no icon. The mark is Octicons' mark-github.
   */}}
@@ -57,7 +61,22 @@
   {{ if or $cfg.partOf $github }}
   <div class="top-nav-links">
     {{ with $cfg.partOf }}
-      <a class="top-nav-org" href="{{ .url }}">part of <span>{{ .name }}</span></a>
+      {{ $org := . }}
+      {{ $ostyle := "" }}
+      {{ with $org.accent }}{{ $ostyle = printf "--org-accent:%s;" . }}{{ end }}
+      {{ with $org.accentDark }}{{ $ostyle = printf "%s--org-accent-dark:%s;" $ostyle . }}{{ end }}
+      <a class="top-nav-org" href="{{ $org.url }}"{{ with $ostyle }} style="{{ . | safeCSS }}"{{ end }}>part of
+        {{- with $org.logo }}
+          {{- $mark := resources.Get . }}
+          {{- if not $mark }}{{ errorf "params.DocsTheme.partOf.logo: no asset %q" . }}{{ end }}
+          <span class="top-nav-org-mark" aria-hidden="true">{{ $mark.Content | replaceRE `^(<svg[^>]*?)\s+width="\d+"\s+height="\d+"` "$1" | safeHTML }}</span>
+        {{- end }}
+        {{- with $org.wordmark }}
+          <span class="top-nav-org-name">{{ index . 0 }}<span class="top-nav-org-accent">{{ delimit (after 1 .) "" }}</span></span>
+        {{- else }}
+          <span class="top-nav-org-name">{{ $org.name }}</span>
+        {{- end }}
+      </a>
     {{ end }}
     {{ with $github }}
       <a class="top-nav-github" href="{{ . }}" aria-label="GitHub" title="GitHub">

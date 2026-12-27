@@ -67,6 +67,10 @@ html[data-theme="dark"] {
   .top-nav-name-accent {
     color: var(--wordmark-accent-dark, var(--wordmark-accent, var(--color-link)));
   }
+
+  .top-nav-org-accent {
+    color: var(--org-accent-dark, var(--org-accent, inherit));
+  }
 }
 
 // The theme caps + centers the whole layout at _main.scss's
@@ -182,10 +186,23 @@ main.container {
     }
   }
 
-  .top-nav-org span {
-    margin-inline-start: 0.25em;
+  .top-nav-org-mark {
+    margin-inline-start: 0.4em;
+
+    svg {
+      height: 1.15rem;
+      width: auto;
+    }
+  }
+
+  .top-nav-org-name {
+    margin-inline-start: 0.15em;
     color: var(--body-font-color);
-    font-weight: 600;
+    font-weight: 700;
+  }
+
+  .top-nav-org-accent {
+    color: var(--org-accent, inherit);
   }
 
   .top-nav-links + .top-nav-theme {
