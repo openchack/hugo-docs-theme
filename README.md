@@ -50,6 +50,10 @@ theme = "github.com/openchack/hugo-docs-theme"
 Hugo does not merge `outputs` from a theme, so the site has to list the
 `MARKDOWN` and `LLMS` formats itself, as above.
 
+Brand spacing: the space between a logo and the name after it (the site's
+`logo` and `wordmark`, or `partOf.logo` and its name) is a quarter of the
+logo's height, so it scales with the logo.
+
 Colours follow the [openchack brand](https://openchack.com/brand/): the
 theme sets the shared neutrals, and each site sets its one accent as
 `color-link` (see `colors` below).

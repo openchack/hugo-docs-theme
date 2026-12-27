@@ -120,15 +120,21 @@ main.container {
   border-bottom: 1px solid var(--gray-200);
   background: var(--body-background);
 
+  // Brand spacing: the space between a logo and the name after it is a
+  // quarter of the logo's height, so it scales with the logo. The same
+  // rule spaces the part-of link's mark and name below.
   .top-nav-brand {
+    --logo-height: 1.75rem;
+
     display: flex;
     align-items: center;
+    gap: 0;
     color: var(--body-font-color);
     text-decoration: none;
 
     svg {
       display: block;
-      height: 1.75rem;
+      height: var(--logo-height);
       width: auto;
     }
   }
@@ -143,7 +149,7 @@ main.container {
   }
 
   .top-nav-name {
-    margin-inline-start: 0.5rem;
+    margin-inline-start: calc(var(--logo-height) * 0.25);
   }
 
   .top-nav-wordmark .top-nav-name {
@@ -202,6 +208,8 @@ main.container {
   }
 
   .top-nav-org {
+    --org-logo-height: 1.15rem;
+
     display: inline-flex;
     flex: none;
     gap: 0;
@@ -224,13 +232,13 @@ main.container {
 
     svg {
       display: block;
-      height: 1.15rem;
+      height: var(--org-logo-height);
       width: auto;
     }
   }
 
   .top-nav-org-name {
-    margin-inline-start: 0.2em;
+    margin-inline-start: calc(var(--org-logo-height) * 0.25);
     color: var(--body-font-color);
     font-weight: 700;
   }
